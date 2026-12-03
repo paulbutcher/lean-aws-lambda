@@ -8,7 +8,7 @@ import Lake
 open Lake DSL
 
 package awsLambda where
-  version := v!"0.6.1"
+  version := v!"0.6.2"
   leanOptions := #[⟨`warningAsError, true⟩]
 
 require json from git
