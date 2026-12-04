@@ -8,11 +8,11 @@ import Lake
 open Lake DSL
 
 package awsLambda where
-  version := v!"0.6.2"
+  version := v!"0.7.0"
   leanOptions := #[⟨`warningAsError, true⟩]
 
 require json from git
-  "https://github.com/paulbutcher/lean-json" @ "v0.4.0"
+  "https://github.com/paulbutcher/lean-json" @ "v0.5.0"
 
 @[default_target]
 lean_lib AwsLambda

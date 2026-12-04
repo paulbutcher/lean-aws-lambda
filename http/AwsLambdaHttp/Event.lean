@@ -53,7 +53,7 @@ private def strings (j : Json) : Array String :=
     | _ => none
   | _ => #[]
 
-private def orDefault (e : Except String α) (fallback : α) : α :=
+private def orDefault (e : Except ε α) (fallback : α) : α :=
   match e with
   | .ok v => v
   | .error _ => fallback
@@ -68,10 +68,10 @@ def ofJson (j : Json) : Except String Event := do
       throw s!"unsupported payload format version {version}: this adapter reads {payloadVersion}"
   | .error _ =>
     throw s!"the event carries no payload format version: this adapter reads {payloadVersion}"
-  let http ← j.getObjVal? "requestContext" >>= (Json.getObjVal? · "http")
-  let method ← http.getObjVal? "method" >>= Json.getStr?
-  let sourceIp ← http.getObjVal? "sourceIp" >>= Json.getStr?
-  let rawPath ← j.getObjVal? "rawPath" >>= Json.getStr?
+  let http ← (j.getObjVal? "requestContext" >>= (Json.getObjVal? · "http")).mapError toString
+  let method ← (http.getObjVal? "method" >>= Json.getStr?).mapError toString
+  let sourceIp ← (http.getObjVal? "sourceIp" >>= Json.getStr?).mapError toString
+  let rawPath ← (j.getObjVal? "rawPath" >>= Json.getStr?).mapError toString
   let rawQueryString := orDefault (j.getObjVal? "rawQueryString" >>= Json.getStr?) ""
   let headers := stringFields (orDefault (j.getObjVal? "headers") .null)
   let cookies := strings (orDefault (j.getObjVal? "cookies") .null)
