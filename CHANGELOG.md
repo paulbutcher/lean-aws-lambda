@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.7.0] - 2026-12-04
+
+* Breaking: requires lean-json v0.5.0; move to the same json release
+
 ## [0.6.2] - 2026-12-03
 
 * Chore: bump dependencies
